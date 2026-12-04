@@ -1,0 +1,74 @@
+/* =================== VER. COOL =================== */
+body.cool{--ink:#f1efe9;--mut:#7c7a74;--line:#262624;--acc:#ffd400;--red:#ff3b30;
+ background:#0b0b0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:15px/1.6 Lexend,system-ui,sans-serif}
+body.cool button:focus-visible,body.cool input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.cool .cover{background:#111;border:1px solid #2a2a28}
+body.cool .cover h1{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(44px,7vw,66px);color:var(--ink);letter-spacing:-.01em}
+body.cool .cover .sub{font-family:"JetBrains Mono",monospace;font-size:11.5px;text-transform:uppercase;color:#bdbab2}
+body.cool .logo{width:70px;height:70px}
+body.cool .logo svg{animation:spin 16s linear infinite}
+body.cool .logo:hover svg{animation-duration:1.2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.cool .vtag{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;background:var(--acc);color:#0b0b0b;padding:2px 8px;white-space:nowrap}
+body.cool .vtag::before{content:"● ";color:var(--red)}
+body.cool .vers button{border:1px solid #3a3a37;background:transparent;color:var(--mut);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase}
+body.cool .vers button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b0b0b}
+body.cool .meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut);text-transform:uppercase}
+body.cool .add{border-bottom:2px solid var(--ink);margin-top:2px}
+body.cool .add .plus{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--acc)}
+body.cool .add .plus::before{content:">"}
+body.cool .add input{font-family:"JetBrains Mono",monospace;font-size:15px}
+body.cool .add input::placeholder{color:var(--mut)}
+body.cool .add button{border:0;background:var(--acc);color:#0b0b0b;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;padding:0 14px;min-height:38px;text-transform:uppercase}
+body.cool .note0{font-family:"JetBrains Mono",monospace;font-size:12.5px;border-left:3px solid var(--acc);background:#ffd4000f;padding:9px 12px}
+body.cool .note0::after{content:"_";animation:blink 1s steps(1) infinite;color:var(--acc)}
+@keyframes blink{50%{opacity:0}}
+body.cool .lbl{border-top:1px solid var(--line);padding-top:16px}
+body.cool .lbl h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
+body.cool .lbl span{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc)}
+body.cool .ln{border-bottom:1px solid var(--line)}
+body.cool .ln:hover{background:#ffffff05}
+body.cool .no{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut)}
+body.cool .ck{width:26px;height:26px;border:2px solid var(--ink);background:transparent;border-radius:0}
+body.cool .ck:hover{border-color:var(--acc)}
+body.cool .ck.on{background:var(--acc);border-color:var(--acc)}
+body.cool .ck svg{width:18px;height:18px;stroke:#0b0b0b;stroke-width:3.2;stroke-linecap:square;stroke-linejoin:miter}
+body.cool .ck.draw svg{transition:stroke-dashoffset .12s linear}
+body.cool .ln.glitch .t{animation:glitch .28s steps(2)}
+@keyframes glitch{0%{text-shadow:3px 0 var(--red),-3px 0 #3d6bff;transform:translateX(2px)}50%{text-shadow:-3px 0 var(--red),3px 0 #3d6bff;transform:translateX(-2px)}100%{text-shadow:none;transform:none}}
+body.cool .ln.star .t{background:var(--acc);color:#0b0b0b;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.cool .ln.star .no{color:var(--acc)}
+body.cool .note{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--mut);text-transform:uppercase}
+body.cool .note.love{color:var(--acc)}
+body.cool .ln.done .t{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px;color:var(--mut)}
+body.cool .ib{color:var(--mut)}body.cool .ib:hover{color:var(--ink)}
+body.cool .ib.on{color:var(--acc)}body.cool .ib.on svg{fill:var(--acc)}
+body.cool .empty{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);padding:18px 0;text-transform:uppercase;border-bottom:1px solid var(--line)}
+body.cool .foot{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut);text-transform:uppercase}body.cool .lnk{color:var(--mut);font-size:11px}
+body.cool .pt{width:10px;height:10px;animation:shoot .42s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes shoot{0%{transform:translate(var(--x0),var(--y0));opacity:1}100%{transform:translate(var(--x1),var(--y1)) scale(.3);opacity:0}}
+body.cool .ov{background:rgba(0,0,0,.8)}
+body.cool .card{background:#0f0f0e;border:1px solid #2a2a28;padding:0 0 20px;animation:popk .2s ease-out}
+@keyframes popk{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+body.cool .card .tape{height:22px;background:repeating-linear-gradient(-45deg,var(--acc) 0 12px,#0b0b0b 12px 24px);margin-bottom:18px}
+body.cool .card>*:not(.tape){margin-left:22px;margin-right:22px}
+body.cool .card .kick{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acc);text-transform:uppercase}
+body.cool .card h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:40px}
+body.cool .card .big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:120px;line-height:.85;color:var(--acc)}
+body.cool .card .msg{font-size:18px;font-weight:500;margin-top:10px}
+body.cool .card .sg{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);margin-top:8px;text-transform:uppercase}
+body.cool .card .sm{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);margin-top:12px}
+body.cool .btn{border:0;background:var(--acc);color:#0b0b0b;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;text-transform:uppercase;padding:0 16px;min-height:44px}
+body.cool .btn.gh{background:transparent;color:var(--ink);border:1px solid #3a3a37}
+body.cool .fld{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;color:var(--mut)}
+body.cool .fld input{border:0;border-bottom:2px solid var(--ink);background:transparent;font-family:Lexend,sans-serif;text-transform:none;color:var(--ink);padding:0 2px}
+body.cool .toast{background:var(--acc);color:#0b0b0b;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase}
+body.cool .prog{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut);text-transform:uppercase}
+body.cool .prog .bar{background:#1d1d1b;border:1px solid #3a3a37}
+body.cool .prog .bar i{background:repeating-linear-gradient(-45deg,var(--acc) 0 6px,#0b0b0b 6px 12px)}
+body.cool .flip>.back{background:repeating-linear-gradient(-45deg,#ffd400 0 12px,#0b0b0b 12px 24px)}
+body.cool .seg button{border-radius:0;font-family:"JetBrains Mono",monospace;text-transform:uppercase;font-size:11px;color:var(--ink)}
+body.cool .seg button[aria-pressed=true]{color:#0b0b0b}
+body.cool .hist summary{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase}
+body.cool .card>.stage,
+body.cool .card>.tcard{margin-left:auto;margin-right:auto}
