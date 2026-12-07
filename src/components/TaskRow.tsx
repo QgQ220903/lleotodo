@@ -25,7 +25,7 @@ export function TaskRow({ task, n, mode, onDone, onUndo, onStar, onWait, onRemov
   const cls = ['ln', task.star && !done && 'star', task.love && 'love', done && 'done', ticking && cool && 'glitch'].filter(Boolean).join(' ');
   return (
     <div className={cls}>
-      <span className="no">{done ? (cool ? '--' : '♡') : p2(n)}</span>
+      <span className="no">{done ? (cool ? '--' : mode === 'whimsy' ? '✦' : '♡') : p2(n)}</span>
       <button ref={ck} className={`ck ${done || ticking ? 'on' : ''} ${ticking ? 'draw' : ''}`} onClick={tick} aria-label={`${done ? 'Bỏ đánh dấu' : 'Đánh dấu xong'}: ${task.t}`}>
         <svg viewBox="0 0 24 24">
           <path d={cool ? 'M4.5 12.5l5 5L20 7' : 'M5 12.8c2 1.5 3.4 3.1 4.4 5C12.2 11.7 15.6 7.6 20 4.6'} />

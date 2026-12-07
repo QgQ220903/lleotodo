@@ -4,6 +4,7 @@ import App from './App';
 import './styles/base.css';
 import './styles/cute.css';
 import './styles/cool.css';
+import './styles/whimsy.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

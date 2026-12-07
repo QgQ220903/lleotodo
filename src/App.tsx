@@ -39,7 +39,7 @@ export default function App() {
   // Đổi giao diện theo phiên bản
   useEffect(() => {
     document.body.className = mode;
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', mode === 'cool' ? '#0b0b0b' : '#d3e5ff');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', mode === 'cool' ? '#0b0b0b' : mode === 'whimsy' ? '#e6dcf8' : '#d3e5ff');
   }, [mode]);
 
   // Phím N để gõ việc mới
@@ -95,6 +95,7 @@ export default function App() {
           <div className="vers" role="group" aria-label="Chọn phiên bản">
             <button aria-pressed={mode === 'cute'} onClick={() => setMode('cute')}>Ver. Cute</button>
             <button aria-pressed={mode === 'cool'} onClick={() => setMode('cool')}>Ver. Cool</button>
+            <button aria-pressed={mode === 'whimsy'} onClick={() => setMode('whimsy')}>Whimsical</button>
           </div>
           <div className="prog" aria-label={c.prog(left)}>
             <div className="bar"><i style={{ width: `${((EVERY - left) / EVERY) * 100}%` }} /></div>

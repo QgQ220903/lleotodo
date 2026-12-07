@@ -8,7 +8,7 @@ export const LOVE = {
   msg: 'Em iu cố lên, anh luôn ủng hộ em.',
   keyword: 'Quinn', // gõ vào ô thêm việc để mở thư
   // Lời nhắn nhỏ hiện lên khi em tick xong việc "từ anh iu" (mỗi phiên bản một câu)
-  loveDone: { cute: 'anh iu em nhiều nhiều nhiều ♡', cool: 'Tín hiệu đã nhận ♡' },
+  loveDone: { cute: 'anh iu em nhiều nhiều nhiều ♡', cool: 'Tín hiệu đã nhận ♡', whimsy: 'anh iu gửi em một ngôi sao nhỏ ✦' },
   late: 'Khuya rồi, nghỉ thôi em iu. Mai làm tiếp nha.',
   tasks: [
     'Uống nước đi em ghệ eo thonnnnn',
@@ -18,5 +18,6 @@ export const LOVE = {
     'Iu em nhiều nhiều nhiều ',
     'Em iu dậy làm hoiiii',
     'Nhất quyết không mất chuỗi',
+    'Nhắn cho anh bảo iu anh ikkkkk, làm mau'
   ],
 };

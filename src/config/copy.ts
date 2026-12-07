@@ -30,4 +30,13 @@ export const COPY: Record<Mode, {
     ctK: 'Hidden track · đếm ngày', ctB: 'Đã nhận', modeT: 'Ver. Cool: loaded', lt: 'Hidden track',
     prog: l => `Thẻ tiếp theo: còn ${l} track`, deck: 'Bộ thẻ',
   },
+  whimsy: {
+    hello: h => (h < 11 ? 'Buổi sáng' : h < 14 ? 'Buổi trưa' : h < 18 ? 'Buổi chiều' : 'Buổi tối') + ' của ' + LOVE.name,
+    sub: (t, d) => t ? `${t} việc đang chờ trong ánh sao${d ? ', ' + d + ' việc đã toả sáng' : ''}` : 'Hôm nay trời trong, không còn gì chờ em',
+    ver: 'VER. WHIMSICAL', ph: 'Hôm nay mình làm gì nào?', add: 'Thêm vào', todo: 'Những việc đang đợi', done: 'Những việc đã toả sáng',
+    n: n => n + ' việc', empty: 'Không còn việc nào. Em có thể ngắm sao rồi.', sig: 'anh iu viết riêng cho LLeo ✦', toastAdd: 'Đã thêm vào danh sách',
+    love: 'từ anh iu ✦',
+    doneK: 'Một ngày trọn vẹn', doneH: 'Người toả sáng là em', ok: 'Cảm ơn anh iu', ctK: 'Điều bí mật', ctB: 'Thương anh iu', modeT: 'Ver. Whimsical đã sáng lên', lt: 'Lời thì thầm',
+    prog: l => `Còn ${l} việc nữa là có thẻ mới nè`, deck: 'Bộ thẻ',
+  },
 };

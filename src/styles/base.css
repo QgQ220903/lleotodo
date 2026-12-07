@@ -17,7 +17,7 @@ button{cursor:pointer}
 .cover .sub{margin:6px 0 0}
 .logo{border:0;background:none;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;flex:none}
 .logo svg{width:100%;height:100%;overflow:visible;display:block}
-.vers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .vers button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px}
 .meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px}
 /* tracklist */
@@ -72,6 +72,9 @@ button{cursor:pointer}
 .tcard.v-cool .cc{background:#ffd400}.tcard.v-cool .cc b{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:16px}
 .tcard.v-dream .cc{background:rgba(20,26,58,.85);color:#fff}.tcard.v-dream .cc span{color:#cfd3ff}
 .tcard.v-retro .cc{background:#f6efe2;border-top:1.5px dashed #1b1b1b}
+.tcard.v-glass .cc{background:rgba(252,245,236,.94);border-top:1px solid #c9b6e8}
+.tcard.v-bubble .cc{background:rgba(255,255,255,.82)}
+.tcard.v-bokeh .cc{background:rgba(30,22,52,.86);color:#fff}.tcard.v-bokeh .cc span{color:#d9cff0}
 .tcard.v-garden .cc{background:#fff8e8;border-top:1.5px solid #8fd19e}
 .tcard.v-ocean .cc{background:rgba(8,44,76,.85);color:#fff}.tcard.v-ocean .cc span{color:#bfe6ff}
 .tcard.v-space .cc{background:rgba(7,10,28,.88);color:#fff}.tcard.v-space .cc span{color:#c6cdff}

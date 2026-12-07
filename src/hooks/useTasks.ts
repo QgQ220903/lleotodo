@@ -14,7 +14,7 @@ const countDone = (items: Task[]) => items.filter(t => t.k === 'done').length;
 function normalize(d: Partial<AppData> | null | undefined): AppData {
   const items = Array.isArray(d?.items) ? d!.items : [];
   return {
-    mode: d?.mode === 'cool' ? 'cool' : 'cute',
+    mode: d?.mode === 'cool' || d?.mode === 'whimsy' ? d.mode : 'cute',
     items,
     loveDay: d?.loveDay ?? null,
     cards: Array.isArray(d?.cards) ? d!.cards : [],

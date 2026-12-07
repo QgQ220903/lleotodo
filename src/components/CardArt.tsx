@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Card } from '../types';
 import { rng } from '../lib/rng';
-import { aurora, garden, neon, ocean, space, y2k } from './CardArtMore';
+import { aurora, bokeh, bubble, garden, glass, neon, ocean, space, y2k } from './CardArtMore';
 
 // Mỗi thẻ được vẽ từ seed riêng: cùng thẻ luôn ra cùng hình, thẻ khác ra hình khác.
 // Khung vẽ 110 x 170.
@@ -13,7 +13,7 @@ const HEART = 'M0 9S-9 3.5-11.3-2C-13-6.2-10.5-10.8-6-10.8c2.5 0 4.2 1.3 6 3.6 1
 export function CardArt({ card }: { card: Card }) {
   const r = rng(card.seed);
   const id = `c${card.id}`; // tiền tố để id trong SVG không đụng nhau giữa các thẻ
-  const draw = { cute, cool, dream, retro, holo, garden, ocean, space, y2k, neon, aurora }[card.vibe];
+  const draw = { cute, cool, dream, retro, holo, garden, ocean, space, y2k, neon, aurora, glass, bubble, bokeh }[card.vibe];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {draw(r, id, card)}

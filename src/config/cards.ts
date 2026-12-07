@@ -24,10 +24,13 @@ export const VIBE_LABEL: Record<Vibe, string> = {
   y2k: 'Ver. Y2K',
   neon: 'Ver. Neon',
   aurora: 'Ver. Aurora',
+  glass: 'Ver. Glass',
+  bubble: 'Ver. Bubble',
+  bokeh: 'Ver. Bokeh',
 };
 
 // Phong cách thẻ thường / hiếm
-export const COMMON_VIBES: Vibe[] = ['cute', 'cool', 'dream', 'retro', 'garden', 'ocean', 'space', 'y2k', 'neon'];
+export const COMMON_VIBES: Vibe[] = ['cute', 'cool', 'dream', 'retro', 'garden', 'ocean', 'space', 'y2k', 'neon', 'glass', 'bubble', 'bokeh'];
 // Phong cách thẻ siêu hiếm
 export const SSR_VIBES: Vibe[] = ['holo', 'aurora'];
 

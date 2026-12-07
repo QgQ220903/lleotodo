@@ -173,3 +173,91 @@ export function aurora(r: R, id: string): ReactNode {
     </>
   );
 }
+
+/* ---------- Dùng chung cho 3 phong cách Whimsical ---------- */
+const GEM_COLORS: [string, string][] = [['#ffe3cf', '#f6b98f'], ['#e3f0ff', '#9ec2ee'], ['#e4f8ee', '#9fd8bb'], ['#f0e6ff', '#bba6e8'], ['#ffe3ee', '#f2a9c8']];
+function wDefs(id: string): ReactNode {
+  return (
+    <defs>
+      {GEM_COLORS.map(([a, b], i) => <linearGradient key={i} id={`${id}g${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>)}
+      <radialGradient id={`${id}bub`}><stop offset=".55" stopColor="#fff" stopOpacity=".04" /><stop offset=".85" stopColor="#d9c8ff" stopOpacity=".35" /><stop offset="1" stopColor="#bfeadf" stopOpacity=".75" /></radialGradient>
+      <radialGradient id={`${id}glow`}><stop offset="0" stopColor="#fff" /><stop offset=".4" stopColor="#fff" stopOpacity=".7" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+    </defs>
+  );
+}
+function wGem(id: string, k: number, x: number, y: number, s: number, rot: number, g: number): ReactNode {
+  return (
+    <g key={'gm' + k} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <path d={STAR} fill={`url(#${id}g${g})`} stroke="#fff" strokeOpacity=".85" strokeWidth=".9" strokeLinejoin="round" />
+      <path d={STAR} transform="scale(.55) translate(-1.5 -2)" fill="#fff" opacity=".4" />
+      <circle cx="-3.2" cy="-4.6" r="1.2" fill="#fff" opacity=".9" />
+    </g>
+  );
+}
+function wBubble(id: string, k: number, x: number, y: number, rad: number): ReactNode {
+  return (
+    <g key={'bb' + k}>
+      <circle cx={x} cy={y} r={rad} fill={`url(#${id}bub)`} stroke="#fff" strokeOpacity=".8" strokeWidth=".7" />
+      <ellipse cx={x - rad * 0.38} cy={y - rad * 0.4} rx={rad * 0.22} ry={rad * 0.12} fill="#fff" opacity=".9" transform={`rotate(-30 ${x - rad * 0.38} ${y - rad * 0.4})`} />
+    </g>
+  );
+}
+
+/* ---------- GLASS: sao thuỷ tinh bóng trên giấy kem ---------- */
+export function glass(r: R, id: string): ReactNode {
+  const bg = r.pick(['#fbeee4', '#f3eefc', '#eaf3fa', '#eef7f0']);
+  const gems: ReactNode[] = [];
+  for (let i = 0; i < r.int(7, 10); i++) gems.push(wGem(id, i, r.range(10, 100), r.range(12, 128), r.range(0.7, 2.2), r.range(-25, 25), r.int(0, 4)));
+  const bubs: ReactNode[] = [];
+  for (let i = 0; i < r.int(5, 8); i++) bubs.push(wBubble(id, i, r.range(6, 104), r.range(6, 130), r.range(3, 8)));
+  const trail = r.range(30, 110);
+  return (
+    <>
+      {wDefs(id)}
+      <rect width={W} height={H} fill={bg} />
+      <circle cx={r.range(30, 80)} cy={r.range(30, 90)} r="60" fill={`url(#${id}glow)`} opacity=".55" />
+      <path d={`M-5 ${trail} Q 40 ${trail - 40} 115 ${trail - 10}`} fill="none" stroke="#c9b6e8" strokeWidth="1.2" strokeLinecap="round" strokeDasharray="1 6" />
+      {gems}{bubs}
+      {Array.from({ length: 5 }, (_, i) => <path key={'sp' + i} d={SPARK} transform={`translate(${r.range(6, 104)} ${r.range(6, 130)}) scale(${r.range(0.25, 0.6)})`} fill="#fff" stroke="#c9b6e8" strokeWidth=".6" />)}
+    </>
+  );
+}
+
+/* ---------- BUBBLE: bong bóng ánh cầu vồng trên nền trời mơ ---------- */
+export function bubble(r: R, id: string): ReactNode {
+  const [a, b] = r.pick([['#bfe3f2', '#e9d8f7'], ['#f7d9e6', '#cfe0f7'], ['#cdeee3', '#f1e3f6']]);
+  const bubs: ReactNode[] = [];
+  for (let i = 0; i < r.int(26, 38); i++) bubs.push(wBubble(id, i, r.range(0, W), r.range(0, 135), r.range(2, 13)));
+  return (
+    <>
+      {wDefs(id)}
+      <defs><linearGradient id={`${id}sk`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <rect width={W} height={H} fill={`url(#${id}sk)`} />
+      <circle cx={r.range(30, 80)} cy={r.range(25, 70)} r="50" fill={`url(#${id}glow)`} opacity=".7" />
+      {Array.from({ length: 50 }, (_, i) => <circle key={'d' + i} cx={r.range(0, W)} cy={r.range(0, H)} r={r.range(0.3, 1.1)} fill="#fff" opacity={r.range(0.4, 1)} />)}
+      {bubs}
+      {Array.from({ length: 4 }, (_, i) => <path key={'sp' + i} d={SPARK} transform={`translate(${r.range(8, 102)} ${r.range(8, 120)}) scale(${r.range(0.3, 0.7)})`} fill="#fff" />)}
+    </>
+  );
+}
+
+/* ---------- BOKEH: đèn đêm nhoè, vệt sáng dọc, sao trắng ---------- */
+export function bokeh(r: R, id: string): ReactNode {
+  const [t, b] = r.pick([['#2b2350', '#7a4a86'], ['#1f2a55', '#6a5ba8'], ['#33224a', '#a2587c']]);
+  const cols = ['#ffd9a0', '#ffffff', '#cfe0ff', '#f9cfe6', '#ffb87a'];
+  const lights: ReactNode[] = [];
+  for (let i = 0; i < r.int(18, 26); i++) {
+    const c = r.pick(cols);
+    lights.push(<circle key={'l' + i} cx={r.range(0, W)} cy={r.range(0, 140)} r={r.range(3, 15)} fill={c} opacity={r.range(0.25, 0.8)} />);
+  }
+  const streaks = Array.from({ length: r.int(6, 10) }, (_, i) => <rect key={'s' + i} x={r.range(0, W)} y={r.range(0, 60)} width={r.range(1, 3)} height={r.range(40, 120)} fill="#fff" opacity={r.range(0.12, 0.35)} />);
+  const stars = Array.from({ length: r.int(14, 22) }, (_, i) => <path key={'st' + i} d={STAR} transform={`translate(${r.range(4, 106)} ${r.range(4, 140)}) rotate(${r.range(-20, 20)}) scale(${r.range(0.25, 0.75)})`} fill="#f1e9f7" opacity={r.range(0.55, 0.95)} />);
+  return (
+    <>
+      <defs><linearGradient id={`${id}n`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <rect width={W} height={H} fill={`url(#${id}n)`} />
+      {streaks}{lights}{stars}
+      <circle cx={r.range(20, 90)} cy={r.range(20, 60)} r="26" fill="#fff" opacity=".18" />
+    </>
+  );
+}

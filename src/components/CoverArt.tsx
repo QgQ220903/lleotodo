@@ -4,6 +4,14 @@ import { p2 } from '../lib/date';
 const SPARKLES: [number, number, number, string][] = [[78, 18, 9, '#ffcfdf'], [88, 46, 6, '#c8efdc'], [64, 8, 5, '#fff'], [70, 58, 7, '#ffe8a3'], [14, 58, 5, '#fff']];
 const BARCODE = [2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 1, 2];
 
+const SPARK = 'M0-12Q.8-.8 12 0Q.8 .8 0 12Q-.8 .8-12 0Q-.8-.8 0-12Z';
+const burstPts = (cx: number, cy: number, R: number, r: number, n: number) =>
+  Array.from({ length: n * 2 }, (_, i) => {
+    const a = (Math.PI * i) / n, rad = i % 2 ? r : R * (0.55 + 0.45 * (((i * 37) % 10) / 10));
+    return `${(cx + Math.cos(a) * rad).toFixed(1)},${(cy + Math.sin(a) * rad).toFixed(1)}`;
+  }).join(' ');
+const BOKEH: [number, number, number, string][] = [[14, 20, 14, '#ffe9c9'], [86, 14, 11, '#cfe0ff'], [92, 62, 16, '#f9cfe6'], [10, 70, 12, '#d4f1e6'], [60, 88, 13, '#ffffff'], [30, 52, 7, '#cfe0ff']];
+
 // Hình bìa album, mỗi phiên bản một kiểu
 export function CoverArt({ mode }: { mode: Mode }) {
   const d = new Date();
@@ -22,6 +30,24 @@ export function CoverArt({ mode }: { mode: Mode }) {
         {SPARKLES.map(([x, y, r, c], i) => (
           <path key={i} transform={`translate(${x} ${y}) scale(${r / 12})`} d="M0-12Q.8-.8 12 0Q.8 .8 0 12Q-.8 .8-12 0Q-.8-.8 0-12Z" fill={c} stroke="#463c6b" strokeWidth={2 / (r / 12)} />
         ))}
+      </svg>
+    );
+  }
+  if (mode === 'whimsy') {
+    return (
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wsky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e6dcf8" /><stop offset=".55" stopColor="#f8dde8" /><stop offset="1" stopColor="#d9e8f7" /></linearGradient>
+          <radialGradient id="wglow"><stop offset="0" stopColor="#fff" /><stop offset=".4" stopColor="#fff" stopOpacity=".7" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+          {BOKEH.map(([, , , c], i) => <radialGradient key={i} id={`wb${i}`}><stop offset="0" stopColor={c} stopOpacity=".9" /><stop offset=".6" stopColor={c} stopOpacity=".35" /><stop offset="1" stopColor={c} stopOpacity="0" /></radialGradient>)}
+        </defs>
+        <rect width="100" height="100" fill="url(#wsky)" />
+        {BOKEH.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={`url(#wb${i})`} />)}
+        {Array.from({ length: 36 }, (_, i) => <circle key={'d' + i} cx={(i * 53) % 100} cy={(i * 37 + 11) % 100} r={0.3 + ((i * 7) % 5) / 10} fill="#fff" opacity={0.5 + ((i * 3) % 5) / 10} />)}
+        <circle cx="50" cy="42" r="34" fill="url(#wglow)" />
+        <polygon points={burstPts(50, 42, 38, 3, 12)} fill="#fff" opacity=".9" />
+        <circle cx="50" cy="42" r="5" fill="#fff" />
+        {[[22, 16, .7], [80, 30, .6], [78, 76, .5], [20, 72, .5]].map(([x, y, s], i) => <path key={'s' + i} d={SPARK} transform={`translate(${x} ${y}) scale(${s})`} fill="#fff" />)}
       </svg>
     );
   }

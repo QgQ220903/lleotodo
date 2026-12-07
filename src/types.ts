@@ -1,4 +1,4 @@
-export type Mode = 'cute' | 'cool';
+export type Mode = 'cute' | 'cool' | 'whimsy';
 
 export interface Task {
   id: string;
@@ -11,7 +11,7 @@ export interface Task {
   doneAt?: number;      // lúc xong
 }
 
-export type Vibe = 'cute' | 'cool' | 'dream' | 'retro' | 'holo' | 'garden' | 'ocean' | 'space' | 'y2k' | 'neon' | 'aurora';
+export type Vibe = 'cute' | 'cool' | 'dream' | 'retro' | 'holo' | 'garden' | 'ocean' | 'space' | 'y2k' | 'neon' | 'aurora' | 'glass' | 'bubble' | 'bokeh';
 export type Rarity = 'n' | 'r' | 'ssr'; // thường, hiếm, siêu hiếm
 
 export interface Card {

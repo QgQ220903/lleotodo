@@ -27,6 +27,22 @@ export function StarFace({ mode }: { mode: Mode }) {
       </>
     );
   }
+  if (mode === 'whimsy') {
+    const ink = '#5f5d74';
+    return (
+      <>
+        <defs>
+          <linearGradient id="wstar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" /><stop offset=".45" stopColor="#f6c9dd" /><stop offset="1" stopColor="#b7c8f2" /></linearGradient>
+        </defs>
+        <path d={STAR} fill="url(#wstar)" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+        <path d={STAR} fill="none" stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M24 31.5q3 -2.4 6 0M34 31.5q3 -2.4 6 0" stroke={ink} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        {late ? <path d="M29.5 38h5" stroke={ink} strokeWidth="2.2" strokeLinecap="round" /> : <path d="M28.5 37.5q3.5 3 7 0" stroke={ink} strokeWidth="2.2" fill="none" strokeLinecap="round" />}
+        <circle cx="22.5" cy="19" r="2.2" fill="#fff" opacity=".95" />
+        <path d="M52 8q.5 4 4 4.4-3.5.4-4 4.4-.5-4-4-4.4 3.5-.4 4-4.4z" fill="#fff" stroke={ink} strokeWidth=".8" />
+      </>
+    );
+  }
   return (
     <>
       <path d={STAR} fill="#ffd400" stroke="#0b0b0b" strokeWidth="2.5" strokeLinejoin="round" />
