@@ -1,11 +1,14 @@
 export type Mode = 'cute' | 'cool' | 'whimsy';
 
+export interface Sub { id: string; t: string; done: boolean; }
+
 export interface Task {
   id: string;
   t: string;            // nội dung việc
   k: 'todo' | 'done';   // trạng thái
   star?: boolean;       // việc quan trọng
   love?: boolean;       // việc nhỏ "từ anh iu"
+  subs?: Sub[];         // việc con (một cấp); tiến độ chia đều theo số việc con
   wait?: string;        // ghi chú đang chờ
   at: number;           // lúc tạo
   doneAt?: number;      // lúc xong

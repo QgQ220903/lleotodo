@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AppData, Card, Mode, Task } from '../types';
+import type { AppData, Card, Mode, Sub, Task } from '../types';
 import { supabase } from '../lib/supabase';
 import { dkey, since } from '../lib/date';
 import { LOVE } from '../config/love';
@@ -119,6 +119,29 @@ export function useTasks(userId: string | null) {
     }));
   }, [loaded, data, update]);
 
+  // Thẻ mới nếu việc tiếp theo hoàn thành sẽ chạm mốc
+  const earnCard = (d: AppData): Card | null => {
+    const total = d.doneCount + 1;
+    // Mỗi mốc chỉ có một thẻ: tick, bỏ tick rồi tick lại không nhận thêm
+    return total % EVERY === 0 && !d.cards.some(c => c.total === total)
+      ? makeCard(total, d.cards.length + 1, d.cards[d.cards.length - 1]?.vibe) : null;
+  };
+
+  // Sửa danh sách việc con của một việc đang làm; đủ hết thì việc lớn tự xong
+  function setSubs(id: string, fn: (subs: Sub[]) => Sub[]): { completed: boolean; card: Card | null } {
+    const d = ref.current, t = d.items.find(x => x.id === id);
+    if (!t || t.k !== 'todo') return { completed: false, card: null };
+    const subs = fn(t.subs ?? []);
+    const all = subs.length > 0 && subs.every(s => s.done);
+    const card = all ? earnCard(d) : null;
+    update(x => ({
+      ...x,
+      items: x.items.map(i => (i.id !== id ? i : { ...i, subs: subs.length ? subs : undefined, ...(all ? { k: 'done' as const, doneAt: Date.now() } : {}) })),
+      cards: card ? [...x.cards, card] : x.cards,
+    }));
+    return { completed: all, card };
+  }
+
   const edit = (id: string, fn: (t: Task) => Task) => update(d => ({ ...d, items: d.items.map(t => (t.id === id ? fn(t) : t)) }));
 
   return {
@@ -128,25 +151,31 @@ export function useTasks(userId: string | null) {
     done: (id: string): Card | null => {
       const d = ref.current;
       if (d.items.find(t => t.id === id)?.k !== 'todo') return null;
-      const total = d.doneCount + 1;
-      // Mỗi mốc chỉ có một thẻ: tick, bỏ tick rồi tick lại không nhận thêm
-      const card = total % EVERY === 0 && !d.cards.some(c => c.total === total)
-        ? makeCard(total, d.cards.length + 1, d.cards[d.cards.length - 1]?.vibe) : null;
+      const card = earnCard(d);
       update(x => ({
         ...x,
-        items: x.items.map(t => (t.id === id ? { ...t, k: 'done', doneAt: Date.now() } : t)),
+        // việc có việc con: tick tay thì các việc con còn lại cũng xong
+        items: x.items.map(t => (t.id === id ? { ...t, k: 'done', doneAt: Date.now(), subs: t.subs?.map(s => ({ ...s, done: true })) } : t)),
         cards: card ? [...x.cards, card] : x.cards,
       }));
       return card;
     },
-    // Bỏ đánh dấu: việc quay lại danh sách, số việc đã xong tự giảm
+    // Bỏ đánh dấu: việc quay lại danh sách, số việc đã xong tự giảm, việc con về chưa xong
     undo: (id: string) => update(x => ({
       ...x,
-      items: x.items.map(t => (t.id === id ? { ...t, k: 'todo', doneAt: undefined } : t)),
+      items: x.items.map(t => (t.id === id ? { ...t, k: 'todo', doneAt: undefined, subs: t.subs?.map(s => ({ ...s, done: false })) } : t)),
     })),
+    // Việc con. Đủ hết việc con thì việc lớn tự xong (kết quả cho biết có xong không, và có thẻ mới không)
+    addSub: (id: string, text: string) => setSubs(id, subs => [...subs, { id: uid(), t: text, done: false }]),
+    toggleSub: (id: string, sid: string) => setSubs(id, subs => subs.map(s => (s.id === sid ? { ...s, done: !s.done } : s))),
+    removeSub: (id: string, sid: string) => setSubs(id, subs => subs.filter(s => s.id !== sid)),
+    // Sửa chữ của việc con (không đổi trạng thái xong/chưa)
+    renameSub: (id: string, sid: string, text: string) => { setSubs(id, subs => subs.map(s => (s.id === sid ? { ...s, t: text } : s))); },
     // Xoá sạch việc và thẻ, giữ lại phiên bản giao diện. Tự đồng bộ sang mọi thiết bị.
     reset: () => update(d => ({ ...normalize(null), mode: d.mode })),
     toggleStar: (id: string) => edit(id, t => ({ ...t, star: !t.star })),
+    // Sửa nội dung việc (bỏ qua nếu để trống)
+    rename: (id: string, t: string) => { const v = t.trim(); if (v) edit(id, x => ({ ...x, t: v })); },
     setWait: (id: string, wait: string) => edit(id, t => ({ ...t, wait: wait || undefined })),
     remove: (id: string) => update(d => ({ ...d, items: d.items.filter(t => t.id !== id) })),
     setMode: (mode: Mode) => update(d => ({ ...d, mode })),

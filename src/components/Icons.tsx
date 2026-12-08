@@ -8,6 +8,8 @@ export function IconDefs() {
       <symbol id="bubble" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /></symbol>
       <symbol id="sq" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" /></symbol>
       <symbol id="note" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" /><path d="M9 10h6M9 14h4" /></symbol>
+      <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6h.01M4 12h.01M4 18h.01" /></symbol>
+      <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z" /><path d="M14.5 6.5l3 3" /></symbol>
       <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
     </svg>
   );

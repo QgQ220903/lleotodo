@@ -60,3 +60,4 @@ body.cute .toast{background:var(--ink);color:#fff;border-radius:99px;font-weight
 body.cute .prog{color:var(--mut)}
 body.cute .prog .bar{background:#fff;border-radius:99px;box-shadow:0 0 0 2px var(--ink)}
 body.cute .prog .bar i{background:var(--acc);border-radius:99px}
+body.cute .subAdd input,body.cute .subAdd button{border-radius:99px;border-width:2.5px}body.cute .sck{border-width:2.5px}

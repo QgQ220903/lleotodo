@@ -43,7 +43,7 @@ export function LetterDialog({ mode, onClose }: Base) {
       <p className="msg">{LOVE.msg}</p>
       <p className="sm">Hôm nay là ngày thứ {since(LOVE.love) + 1} mình yêu nhau.</p>
       <div className="sg">— {LOVE.me}</div>
-      <div className="row"><button className="btn" onClick={onClose}>Tụi mình chính thức bên nhau vào ngày sinh nhật em nhưng mà a lại là người vui nhất kkk, a mong e sẽ luôn happy, như a đã nói ko chỉ happy birthday but happy everyday </button></div>
+      <div className="row"><button className="btn" onClick={onClose}>Gấp thư lại</button></div>
     </Modal>
   );
 }
@@ -182,11 +182,16 @@ export function HistoryDialog({ mode, onClose, items }: Base & { items: Task[] }
           {groups.map((g, i) => (
             <details key={view + g.key} open={i === 0}>
               <summary><span>{g.label}</span><em>{g.list.length}</em></summary>
-              <ul>{g.list.map(t => <li key={t.id}>{view === 'month' && <b>{dd(t)}</b>}{t.t}</li>)}</ul>
+              <ul>{g.list.map(t => (
+                <li key={t.id}>
+                  {view === 'month' && <b>{dd(t)}</b>}{t.t}
+                  {t.subs && t.subs.length > 0 && <ul className="hsub">{t.subs.map(s => <li key={s.id}>{s.t}</li>)}</ul>}
+                </li>
+              ))}</ul>
             </details>
           ))}
         </div>
-      ) : <p className="sm">Chưa có việc nào xong. Xong việc nào là nó nằm ở đây nà.</p>}
+      ) : <p className="sm">Chưa có việc nào xong. Xong việc nào là nó nằm ở đây.</p>}
       <div className="row"><button className="btn" onClick={onClose}>Đóng</button></div>
     </Modal>
   );
@@ -197,7 +202,7 @@ export function ResetDialog({ mode, onClose, onConfirm }: Base & { onConfirm: ()
     <Modal mode={mode} onClose={onClose}>
       <div className="kick">Cẩn thận nha</div>
       <h3>Xoá hết dữ liệu?</h3>
-      <p className="sm" style={{ marginTop: 0 }}>Tất cả việc, lịch sử và bộ thẻ sẽ bị xoá, trên mọi thiết bị. Không lấy lại được. Em iu cân nhắc kỹ nha.</p>
+      <p className="sm" style={{ marginTop: 0 }}>Tất cả việc, lịch sử và bộ thẻ sẽ bị xoá, trên mọi thiết bị. Không lấy lại được.</p>
       <div className="row">
         <button className="btn gh" onClick={onClose}>Thôi</button>
         <button className="btn" onClick={() => { onConfirm(); onClose(); }}>Xoá hết</button>

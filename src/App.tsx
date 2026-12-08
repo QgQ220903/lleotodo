@@ -73,12 +73,18 @@ export default function App() {
     toast(c.toastAdd);
   }
 
-  function markDone(id: string, love?: boolean) {
-    const card = tasks.done(id);
+  function markDone(id: string, love?: boolean, existing?: Card | null) {
+    const card = existing !== undefined ? existing : tasks.done(id);
     const allDone = todo.filter(t => t.id !== id).length === 0;
     if (card) setTimeout(() => open({ kind: 'card', card, allDone }), 250);      // chạm mốc: nhận thẻ
     else if (allDone) setTimeout(() => open({ kind: 'allDone' }), 250);
     else if (love) toast(LOVE.loveDone[mode]);
+  }
+  // Việc con vừa đủ hết thì việc lớn tự xong: xử lý như tick tay (thẻ, lời động viên)
+  function subResult(id: string, r: { completed: boolean; card: Card | null }, love?: boolean) {
+    if (!r.completed) return;
+    toast('Đủ các bước rồi, xong việc!');
+    markDone(id, love, r.card);
   }
   const left = EVERY - (tasks.data.doneCount % EVERY);
 
@@ -121,7 +127,11 @@ export default function App() {
               <TaskRow key={t.id} task={t} n={i + 1} mode={mode}
                 onDone={() => markDone(t.id, t.love)} onUndo={() => tasks.undo(t.id)}
                 onStar={() => tasks.toggleStar(t.id)} onWait={() => open({ kind: 'wait', id: t.id })}
-                onRemove={() => { tasks.remove(t.id); toast('Đã xoá.'); }} />
+                onRemove={() => { tasks.remove(t.id); toast('Đã xoá.'); }}
+                onRename={text => tasks.rename(t.id, text)} onRenameSub={(sid, text) => tasks.renameSub(t.id, sid, text)}
+                onAddSub={text => tasks.addSub(t.id, text)}
+                onToggleSub={sid => subResult(t.id, tasks.toggleSub(t.id, sid), t.love)}
+                onRemoveSub={sid => subResult(t.id, tasks.removeSub(t.id, sid), t.love)} />
             )) : <div className="empty">{c.empty}</div>}
 
             {done.length > 0 && (
@@ -129,7 +139,8 @@ export default function App() {
                 <div className="lbl"><h2>{c.done}</h2><span>{c.n(done.length)}</span></div>
                 {done.map(t => (
                   <TaskRow key={t.id} task={t} n={0} mode={mode} onDone={() => {}} onUndo={() => tasks.undo(t.id)}
-                    onStar={() => {}} onWait={() => {}} onRemove={() => {}} />
+                    onStar={() => {}} onWait={() => {}} onRemove={() => {}}
+                    onRename={() => {}} onRenameSub={() => {}} onAddSub={() => {}} onToggleSub={() => {}} onRemoveSub={() => {}} />
                 ))}
               </>
             )}

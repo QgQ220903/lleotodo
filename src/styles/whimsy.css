@@ -6,31 +6,31 @@ body.whimsy{--ink:#34343f;--mut:#5f5d74;--paper:#fcf5ec;--acc:#6f5fb0;--lav:#e6d
   radial-gradient(circle at 74% 78%,#f9cfe6aa 0 70px,transparent 200px),
   radial-gradient(circle at 20% 84%,#cfe0ffaa 0 54px,transparent 160px),
   linear-gradient(165deg,#e6dcf8 0,#f8dde8 48%,#d9e8f7 100%) fixed;
- color:var(--ink);font:21px/1.5 "EB Garamond",Georgia,"Times New Roman",serif}
+ color:var(--ink);font:18px/1.5 "EB Garamond",Georgia,"Times New Roman",serif}
 body.whimsy button:focus-visible,body.whimsy input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 body.whimsy .cover{border:1.5px solid var(--ink);border-radius:2px;background:var(--lav)}
-body.whimsy .cover h1{font-style:italic;font-weight:500;font-size:clamp(32px,4.6vw,42px);color:var(--ink);text-shadow:0 0 14px #fff,0 0 4px #fff}
-body.whimsy .cover .sub{font-size:18px;color:var(--ink);text-shadow:0 0 10px #fff,0 0 3px #fff}
+body.whimsy .cover h1{font-style:italic;font-weight:500;font-size:clamp(28px,4vw,36px);color:var(--ink);text-shadow:0 0 14px #fff,0 0 4px #fff}
+body.whimsy .cover .sub{font-size:16px;color:var(--ink);text-shadow:0 0 10px #fff,0 0 3px #fff}
 body.whimsy .logo{width:70px;height:70px;animation:wfloat 5s ease-in-out infinite}
 @keyframes wfloat{50%{transform:translateY(-5px) rotate(4deg)}}
-body.whimsy .vtag{background:#fff;border:1.5px solid var(--ink);padding:1px 10px;font-size:14px;letter-spacing:.12em;white-space:nowrap}
-body.whimsy .vers button{border:1.5px solid var(--ink);border-radius:99px;background:#ffffffaa;color:var(--mut);font-size:17px;min-height:44px}
+body.whimsy .vtag{background:#fff;border:1.5px solid var(--ink);padding:1px 10px;font-size:12px;letter-spacing:.12em;white-space:nowrap}
+body.whimsy .vers button{border:1.5px solid var(--ink);border-radius:99px;background:#ffffffaa;color:var(--mut);font-size:16px;min-height:44px}
 body.whimsy .vers button[aria-pressed=true]{background:linear-gradient(100deg,#f6c9dd,#cfdcf7,#c4eadc);color:var(--ink)}
-body.whimsy .meta{color:var(--mut);font-size:15px}
+body.whimsy .meta{color:var(--mut);font-size:14px}
 body.whimsy .list{background:rgba(252,246,238,.93);border:1.5px solid var(--ink);padding:18px 26px 14px;box-shadow:8px 9px 0 rgba(185,167,224,.55)}
 body.whimsy .add{border-bottom:1.5px solid var(--ink)}
 body.whimsy .add .plus{width:28px;height:28px;display:grid;place-items:center;font-size:18px;color:var(--acc);flex:none}
 body.whimsy .add .plus::before{content:"✦"}
-body.whimsy .add input{font-size:22px;font-style:italic}
+body.whimsy .add input{font-size:19px;font-style:italic}
 body.whimsy .add input::placeholder{color:var(--mut)}
-body.whimsy .add button{border:1.5px solid var(--ink);background:linear-gradient(100deg,#f6c9dd,#cfdcf7);color:var(--ink);font-size:20px;font-style:italic;padding:0 20px;min-height:44px}
+body.whimsy .add button{border:1.5px solid var(--ink);background:linear-gradient(100deg,#f6c9dd,#cfdcf7);color:var(--ink);font-size:17px;font-style:italic;padding:0 18px;min-height:44px}
 body.whimsy .add button:active{transform:translateY(2px)}
-body.whimsy .note0{display:inline-block;border:1.5px solid var(--ink);background:#d8ebe6;padding:4px 14px;font-style:italic;font-size:19px}
-body.whimsy .lbl h2{font-size:28px;font-style:italic;font-weight:500}
-body.whimsy .lbl span{font-size:17px;color:var(--mut)}
+body.whimsy .note0{display:inline-block;border:1.5px solid var(--ink);background:#d8ebe6;padding:4px 14px;font-style:italic;font-size:16px}
+body.whimsy .lbl h2{font-size:23px;font-style:italic;font-weight:500}
+body.whimsy .lbl span{font-size:15px;color:var(--mut)}
 body.whimsy .ln{border-bottom:1px solid #d9cfe4}
 body.whimsy .ln:last-child{border-bottom:0}
-body.whimsy .no{font-size:16px;color:var(--mut);text-align:center}
+body.whimsy .no{font-size:14px;color:var(--mut);text-align:center}
 body.whimsy .ck{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;transition:background .3s,transform .2s}
 body.whimsy .ck:hover{background:var(--lav)}
 body.whimsy .ck.on{background:linear-gradient(135deg,#f6c1d9,#bfd4f5,#b9ead9);transform:scale(1.04)}
@@ -38,37 +38,38 @@ body.whimsy .ck svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2.6}
 body.whimsy .ck.draw svg{transition:stroke-dashoffset .4s .05s ease-out}
 body.whimsy .ln.star .t{background:linear-gradient(transparent 58%,#ffd9a0 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 body.whimsy .ln.love .t{color:var(--acc)}
-body.whimsy .note{color:var(--mut);font-size:16px;font-style:italic}body.whimsy .note.love{color:var(--acc)}
+body.whimsy .note{color:var(--mut);font-size:14px;font-style:italic}body.whimsy .note.love{color:var(--acc)}
 body.whimsy .ln.done .t{text-decoration:line-through;text-decoration-color:#b9a7e0;text-decoration-thickness:2px;color:var(--mut)}
-body.whimsy .tx{font-size:23px}
+body.whimsy .tx{font-size:19px}
 body.whimsy .ib{color:var(--mut);border-radius:50%}body.whimsy .ib:hover{background:var(--lav);color:var(--ink)}
 body.whimsy .ib.on{color:var(--ink)}body.whimsy .ib.on svg{fill:var(--gold)}
 body.whimsy .empty{color:var(--mut);text-align:center;padding:20px 0;font-style:italic}
-body.whimsy .foot{color:var(--mut);font-size:16px}body.whimsy .lnk{color:var(--mut);font-size:16px}
+body.whimsy .foot{color:var(--mut);font-size:14px}body.whimsy .lnk{color:var(--mut);font-size:14px}
 body.whimsy .pt{width:20px;height:20px;animation:boing .9s cubic-bezier(.2,.9,.3,1.2) forwards}
 body.whimsy .ov{background:rgba(111,95,176,.28)}
 body.whimsy .card{background:var(--paper);border:1.5px solid var(--ink);padding:26px 26px 22px;box-shadow:8px 9px 0 rgba(185,167,224,.6);text-align:center;animation:wpop .5s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes wpop{from{transform:translateY(14px) scale(.96);opacity:0}}
 body.whimsy .card .row{justify-content:center}
-body.whimsy .card .kick{font-size:16px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
-body.whimsy .card h3{font-size:32px;font-style:italic;font-weight:500}
-body.whimsy .card .big{font-size:92px;line-height:1;color:var(--acc);font-style:italic}
-body.whimsy .card .msg{font-size:24px;line-height:1.4;margin:10px 0 0;font-style:italic}
+body.whimsy .card .kick{font-size:13px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+body.whimsy .card h3{font-size:27px;font-style:italic;font-weight:500}
+body.whimsy .card .big{font-size:80px;line-height:1;color:var(--acc);font-style:italic}
+body.whimsy .card .msg{font-size:20px;line-height:1.4;margin:10px 0 0;font-style:italic}
 body.whimsy .card .sg{color:var(--acc);margin-top:6px}
-body.whimsy .card .sm{color:var(--mut);font-size:17px;margin-top:10px}
-body.whimsy .btn{border:1.5px solid var(--ink);background:var(--acc);color:#fff;font-size:20px;font-style:italic;padding:0 22px;min-height:46px}
+body.whimsy .card .sm{color:var(--mut);font-size:15px;margin-top:10px}
+body.whimsy .btn{border:1.5px solid var(--ink);background:var(--acc);color:#fff;font-size:17px;font-style:italic;padding:0 20px;min-height:46px}
 body.whimsy .btn:active{transform:translateY(2px)}
 body.whimsy .btn.gh{background:transparent;color:var(--ink)}
-body.whimsy .fld{font-size:17px;color:var(--mut)}
-body.whimsy .fld input{border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:18px}
+body.whimsy .fld{font-size:15px;color:var(--mut)}
+body.whimsy .fld input{border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:16px}
 body.whimsy .toast{background:var(--ink);color:#fff;font-style:italic;border-radius:99px}
-body.whimsy .prog{color:var(--mut);font-size:17px;font-style:italic}
+body.whimsy .prog{color:var(--mut);font-size:15px;font-style:italic}
 body.whimsy .prog .bar{background:#fff;border:1.5px solid var(--ink);border-radius:99px;height:10px}
 body.whimsy .prog .bar i{background:linear-gradient(90deg,#f6c9dd,#cfdcf7,#c4eadc);border-radius:99px}
 body.whimsy .flip>.back{background:linear-gradient(160deg,#e6dcf8,#f8dde8,#d9e8f7)}
 body.whimsy .flip>.back span{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:500}
 body.whimsy .seg button[aria-pressed=true]{color:#fff}
-body.whimsy .hist summary{font-size:19px}
-body.whimsy .hist li{font-size:19px}
+body.whimsy .hist summary{font-size:17px}
+body.whimsy .hist li{font-size:16px}
 body.whimsy .card>.stage,body.whimsy .card>.tcard{margin-left:auto;margin-right:auto}
-@media(max-width:480px){body.whimsy .add input{font-size:18px}body.whimsy .lbl{flex-wrap:wrap}}
+@media(max-width:480px){body.whimsy .add input{font-size:17px}body.whimsy .lbl{flex-wrap:wrap}}
+body.whimsy .subAdd input,body.whimsy .subAdd button{border-radius:0;font-size:16px}body.whimsy .subAdd button{font-style:italic}body.whimsy .sp .num{font-size:14px;font-style:italic}
